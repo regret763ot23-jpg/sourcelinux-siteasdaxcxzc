@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Source Linux Manual</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#555;--line:#d8d8d8;--code:#f4f4f4;--y:#f5c400;--yfg:#111;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0d;--fg:#f2f2f2;--mut:#a5a5a5;--line:#2c2c2c;--code:#181818;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0d0d;--fg:#f2f2f2;--mut:#a5a5a5;--line:#2c2c2c;--code:#181818;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--y)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.logo{font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:18px;font-size:15px}
+nav a{text-decoration:none;color:var(--mut)}
+nav a:hover,nav a:focus-visible{color:var(--fg);text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.hero{padding:64px 0 40px}
+h1{font-size:clamp(44px,9vw,84px);line-height:1;margin:0 0 20px;letter-spacing:-.04em}
+h1 span{background:var(--y);color:var(--yfg);padding:0 .12em}
+.lead{font-size:21px;max-width:34em;margin:0 0 28px}
+.btn{display:inline-block;background:var(--y);color:var(--yfg);font-weight:700;padding:12px 22px;text-decoration:none;border:2px solid var(--fg)}
+.btn.alt{background:transparent;color:var(--fg)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.term{margin:40px 0 0;border:2px solid var(--fg);background:var(--code)}
+.term .bar{background:var(--fg);color:var(--bg);padding:6px 12px;font-size:13px}
+.term pre{margin:0;padding:16px;overflow-x:auto;font-size:15px;line-height:1.6}
+.y{color:#b08a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .y{color:var(--y)}}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;letter-spacing:-.02em;margin:0 0 14px;padding-left:14px;border-left:8px solid var(--y)}
+h3{font-size:19px;margin:28px 0 6px}
+p{margin:0 0 14px;max-width:38em}
+.cmds{border:1px solid var(--line);margin:18px 0}
+.cmd{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cmd:last-child{border-bottom:0}
+.cmd code{font-size:15px;background:var(--code);padding:3px 8px;word-break:break-all}
+.cmd small{color:var(--mut);flex:1 1 180px;font-size:15px}
+.cmd button{font:inherit;font-size:13px;background:none;color:var(--fg);border:1px solid var(--fg);padding:3px 10px;cursor:pointer}
+.cmd button:hover{background:var(--y);color:var(--yfg)}
+pre.block{background:var(--code);border-left:4px solid var(--y);padding:14px 16px;overflow-x:auto;font-size:14.5px;margin:12px 0}
+.note{border:2px solid var(--y);padding:12px 16px;margin:16px 0;max-width:38em}
+ol.steps{padding-left:22px;max-width:38em}
+ol.steps li{margin-bottom:10px}
+footer{border-top:3px solid var(--y);padding:28px 0;color:var(--mut);font-size:15px}
+@media (max-width:560px){nav a:nth-child(n+4){display:none}.hero{padding-top:40px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html">Source Linux</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#packages">Packages</a><a href="manual.html" aria-current="page" style="color:var(--fg);text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:4px">Manual</a><a href="index.html#download">Download</a></nav></div></header>
+
+<main id="top"><div class="wrap"><section id="manual" style="border-top:0;padding-top:56px">
+<h2>SOURCE LINUX MANUAL</h2>
+<p>This is the official Source Linux manual and will take you through what to do while installing Source Linux.</p>
+
+<h3>1. UPDATES</h3>
+<p>In the most recent update of Source Linux, we added 14,000+ packages to give you a more stable experience using Source Linux.<br>
+We have also made our installer simpler for anyone who might be new to Linux and wants to install Source Linux, adding more...</p>
+
+<h3>2. BOOTING INTO SOURCE LINUX</h3>
+<p><b>[Linux]</b><br>
+When you flash the iso using this command:</p>
+<pre class="block">$ sudo dd if=sourcelinux-2026-X86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync</pre>
+<p>make sure you replace /dev/sdx with the right drive then boot.<br>
+from the usb then when ur in the source linux tty env:</p>
+<pre class="block">username: root
+password: rle</pre>
+<p>then configure ur wifi using:</p>
+<pre class="block">wifi-connect "wifiname" "wifipassword"</pre>
+<p><b>[Windows]</b><br>
+now if you are using windows go ahead and download rufus or balena etcher and select your usb drive and the sourcelinux iso and click flash.<br>
+and then the things listed in here is the same for windows other than flashing.</p>
+
+<h3>3. SOURCE LINUX INSTALLER</h3>
+<p>To run the sourcelinux installer run the command "sourceinstall"<br>
+is it a basic simple installer now for option 1 in the installer u would select ur main drive or ur usb drive.<br>
+and that will be complete then u would select number 3 which is ur root password type whatever you would like for your root password just dont forget it!<br>
+now for the the installer option 4 which is ur username and password type whatever username u want and whatever password u want..<br>
+option 7 to 8 will be your package selector and desktop selector for an example if u select i3 u will get i3 if u want want a desktop env choose tty and install any one you want..</p>
+
+<h3>4. FINISH THE INSTALLER</h3>
+<p>Once u have done everything listed in this manual go ahead and type "i" and type "YES" and it will begin installer sourcelinux for u now it might take some time.<br>
+as source linux compiles everything from source.. this is our manual created fully by me</p>
+</section></div></main>
+
+<footer><div class="wrap">Source Linux. Manual written by the creator of Source Linux.</div></footer>
+
+<script>
+document.querySelectorAll('[data-c]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.getAttribute('data-c');
+    try{navigator.clipboard.writeText(t);}catch(e){}
+    b.textContent='Copied';
+    setTimeout(function(){b.textContent='Copy';},1400);
+  });
+});
+</script>
+</body>
+</html>
