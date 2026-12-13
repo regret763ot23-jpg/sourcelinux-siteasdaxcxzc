@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Source Linux</title>
+<title>Source Linux - a Linux distro built from source</title>
+<meta name="description" content="Source Linux is a Linux distribution that compiles everything from source. Download the ISO, read the install manual and learn the sudo source package manager.">
+<link rel="canonical" href="https://sourcelinux.fun/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#fff;--fg:#111;--mut:#555;--line:#d8d8d8;--code:#f4f4f4;--y:#f5c400;--yfg:#111;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -65,7 +67,7 @@ footer{border-top:3px solid var(--y);padding:28px 0;color:var(--mut);font-size:1
 <div class="btns"><a class="btn" href="#download">Download the ISO</a><a class="btn alt" href="manual.html">Read the manual</a></div>
 <div class="term" aria-label="Package manager example"><div class="bar mono">user@sourcelinux</div>
 <pre><span class="y">$</span> sudo source firefox
-<span class="y">$</span> sudo source --ask firefox     <span style="opacity:.6"># binary instead of compiling</span>
+<span class="y">$</span> sudo source --ask firefox     <span style="opacity:.6">binary instead of compiling</span>
 <span class="y">$</span> sudo source --search kernel
 <span class="y">$</span> sudo source --remove firefox</pre></div>
 </div>
@@ -90,8 +92,12 @@ footer{border-top:3px solid var(--y);padding:28px 0;color:var(--mut);font-size:1
 
 <section id="download">
 <h2>Download</h2>
-<p>Get the latest ISO, flash it to a USB drive and follow the manual above.</p>
-<p><a class="btn" href="#download">sourcelinux-2026-X86_64.iso</a></p>
+<p>Get the latest ISO, flash it to a USB drive and follow the <a href="manual.html">manual</a>.</p>
+<p><a class="btn" href="https://github.com/regret763ot23-jpg/sourcelinux-siteasdaxcxzc/releases/download/v2026.1/sourcelinux-2026-X86_64.iso">sourcelinux-2026-X86_64.iso</a></p>
+<h3>Check your download</h3>
+<p>After downloading, make sure the checksum matches before you flash it:</p>
+<pre class="block">$ sha256sum sourcelinux-2026-X86_64.iso
+fc6ee7db033953892afb5baa740fb68b9e70b99e146502b567bba5452a141507  sourcelinux-2026-X86_64.iso</pre>
 </section>
 </div>
 </main>
